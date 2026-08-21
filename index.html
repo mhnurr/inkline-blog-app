@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Inkline — A Calm Space to Write Your Blog</title>
+    <meta
+      name="description"
+      content="Inkline is a blogging app for writing, organizing, and sharing your stories — fast, tidy, and hassle-free."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <nav class="navbar">
+      <div class="container">
+        <a href="index.html" class="brand">Ink<span>line</span></a>
+        <div class="nav-links" data-auth-area></div>
+        <button class="nav-toggle" aria-label="Open menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- ============ HERO ============ -->
+    <header class="hero-v2">
+      <div class="container">
+        <div>
+          <!-- <div class="hero-badge hero-anim">
+            <span class="dot"></span> Built for beginner and experienced writers
+            alike
+          </div> -->
+          <h1 class="hero-anim">Your writing, organized like a manuscript.</h1>
+          <p class="lede hero-anim">
+            Inkline is a lightweight blogging app for writing, saving, and
+            sharing your stories, notes, or ideas — no distractions, no
+            complicated setup.
+          </p>
+          <div class="hero-actions hero-anim">
+            <a href="register.html" class="btn btn-primary">
+              <svg
+                class="icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+              >
+                <path d="M12 5v14M5 12h14" stroke-linecap="round" />
+              </svg>
+              Start Writing for Free
+            </a>
+            <a href="#features" class="btn btn-outline">Explore Features</a>
+          </div>
+          <div class="hero-stats-row hero-anim">
+            <div class="stat"><b>3</b><span>Sample Posts</span></div>
+            <div class="stat"><b>100%</b><span>Free to Use</span></div>
+            <div class="stat"><b>&lt;1 min</b><span>Sign-up Time</span></div>
+          </div>
+        </div>
+
+        <div class="hero-visual hero-anim">
+          <svg
+            viewBox="0 0 480 420"
+            xmlns="http://www.w3.org/2000/svg"
+            role="img"
+            aria-label="Illustration of a person writing a blog post"
+          >
+            <defs>
+              <linearGradient id="gradPaper" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#ffffff" />
+                <stop offset="1" stop-color="#f2efe6" />
+              </linearGradient>
+            </defs>
+            <ellipse
+              cx="240"
+              cy="380"
+              rx="170"
+              ry="18"
+              fill="#1d2b4f"
+              opacity="0.06"
+            />
+            <rect
+              x="70"
+              y="50"
+              width="300"
+              height="300"
+              rx="18"
+              fill="url(#gradPaper)"
+              stroke="#dcd7c9"
+              stroke-width="2"
+            />
+            <rect x="98" y="88" width="150" height="14" rx="7" fill="#1d2b4f" />
+            <rect x="98" y="116" width="220" height="8" rx="4" fill="#dcd7c9" />
+            <rect x="98" y="136" width="200" height="8" rx="4" fill="#dcd7c9" />
+            <rect x="98" y="156" width="150" height="8" rx="4" fill="#dcd7c9" />
+            <rect x="98" y="188" width="244" height="1" fill="#dcd7c9" />
+            <rect x="98" y="208" width="200" height="8" rx="4" fill="#dcd7c9" />
+            <rect x="98" y="228" width="230" height="8" rx="4" fill="#dcd7c9" />
+            <rect x="98" y="248" width="120" height="8" rx="4" fill="#dcd7c9" />
+            <circle cx="310" cy="90" r="18" fill="#c9a227" opacity="0.9" />
+            <g transform="translate(230,260) rotate(-18)">
+              <rect x="0" y="0" width="16" height="120" rx="6" fill="#2f6f5e" />
+              <polygon points="0,0 16,0 8,-26" fill="#234f43" />
+              <rect
+                x="-4"
+                y="112"
+                width="24"
+                height="14"
+                rx="4"
+                fill="#1d2b4f"
+              />
+            </g>
+            <circle cx="120" cy="330" r="30" fill="#2f6f5e" opacity="0.14" />
+            <circle cx="390" cy="150" r="22" fill="#c9a227" opacity="0.14" />
+            <circle cx="60" cy="120" r="14" fill="#1d2b4f" opacity="0.08" />
+          </svg>
+        </div>
+      </div>
+    </header>
+
+    <!-- ============ LOGO / TRUST STRIP ============ -->
+    <section class="logo-strip">
+      <div class="container">
+        <p>Used for all kinds of writing</p>
+        <div class="words">
+          <span>Daily Journals</span>
+          <span>Tech Blogs</span>
+          <span>Travel Stories</span>
+          <span>Tips &amp; Tutorials</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FEATURES ============ -->
+    <section class="features container" id="features">
+      <div class="section-head" style="margin-top: 0">
+        <div class="reveal">
+          <p class="eyebrow">Why Inkline</p>
+          <h2 style="margin: 0">Everything you need to start writing</h2>
+        </div>
+      </div>
+
+      <div class="features-grid">
+        <div class="feature-card reveal">
+          <div class="f-icon">
+            <svg
+              class="icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path
+                d="M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4L16.5 3.5z"
+              />
+            </svg>
+          </div>
+          <h3>Simple Editor</h3>
+          <p>
+            Write without distractions. No complicated tools to learn — just
+            type and publish.
+          </p>
+        </div>
+        <div class="feature-card reveal">
+          <div class="f-icon">
+            <svg
+              class="icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <rect x="3" y="4" width="18" height="16" rx="2" />
+              <path d="M3 9h18M8 4v5" />
+            </svg>
+          </div>
+          <h3>Personal Dashboard</h3>
+          <p>
+            Keep track of everything you've written in one place, with an
+            at-a-glance overview.
+          </p>
+        </div>
+        <div class="feature-card reveal">
+          <div class="f-icon">
+            <svg
+              class="icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <rect x="3" y="3" width="7" height="7" rx="1" />
+              <rect x="14" y="3" width="7" height="7" rx="1" />
+              <rect x="3" y="14" width="7" height="7" rx="1" />
+              <rect x="14" y="14" width="7" height="7" rx="1" />
+            </svg>
+          </div>
+          <h3>Fully Responsive</h3>
+          <p>
+            The layout adapts perfectly across desktop, tablet, and mobile
+            screens.
+          </p>
+        </div>
+        <div class="feature-card reveal">
+          <div class="f-icon">
+            <svg
+              class="icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path d="M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z" />
+            </svg>
+          </div>
+          <h3>Categories &amp; Tags</h3>
+          <p>Group your posts by topic so they're easy to find again later.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ HOW IT WORKS ============ -->
+    <section class="steps">
+      <div class="container">
+        <div class="section-head" style="margin-top: 0">
+          <div class="reveal">
+            <p class="eyebrow">How It Works</p>
+            <h2 style="margin: 0">Start writing in 3 steps</h2>
+          </div>
+        </div>
+        <div class="steps-grid">
+          <div class="step-item reveal">
+            <div class="step-num">01</div>
+            <h3>Create an Account</h3>
+            <p>
+              Sign up with your name, email, and a password — it takes less than
+              a minute.
+            </p>
+          </div>
+          <div class="step-item reveal">
+            <div class="step-num">02</div>
+            <h3>Open Your Dashboard</h3>
+            <p>
+              Manage and track everything you've written from a single page.
+            </p>
+          </div>
+          <div class="step-item reveal">
+            <div class="step-num">03</div>
+            <h3>Write &amp; Publish</h3>
+            <p>
+              Put your ideas into words, add a title and category, then publish
+              to the Home feed.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ RECENT POSTS ============ -->
+    <main class="container">
+      <div class="section-head">
+        <div class="reveal">
+          <p class="eyebrow">Home Feed</p>
+          <h2 style="margin: 0">Latest Posts</h2>
+        </div>
+      </div>
+      <div class="post-grid" id="postGrid"></div>
+    </main>
+
+    <!-- ============ CTA BANNER ============ -->
+    <div class="container">
+      <section class="cta-banner reveal">
+        <h2>Ready to write your first story?</h2>
+        <p>Join now and start building a writing habit with Inkline.</p>
+        <a href="register.html" class="btn btn-primary"
+          >Sign Up Now — It's Free</a
+        >
+      </section>
+    </div>
+
+    <!-- ============ FOOTER ============ -->
+    <footer class="footer-v2">
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <a href="index.html" class="brand">Ink<span>line</span></a>
+            <p class="footer-brand-desc">
+              A lightweight, tidy blogging space anyone can use.
+            </p>
+            <div class="social-row" style="margin-top: 16px">
+              <a href="#" aria-label="Instagram"
+                ><svg
+                  class="icon"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <rect x="3" y="3" width="18" height="18" rx="5" />
+                  <circle cx="12" cy="12" r="4" />
+                  <circle cx="17.5" cy="6.5" r="1" /></svg
+              ></a>
+              <a href="#" aria-label="Twitter/X"
+                ><svg
+                  class="icon"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <path d="M4 4l16 16M20 4L4 20" /></svg
+              ></a>
+              <a href="#" aria-label="LinkedIn"
+                ><svg
+                  class="icon"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <rect x="3" y="3" width="18" height="18" rx="3" />
+                  <path
+                    d="M7 10v6M7 7v.01M11 16v-4a2 2 0 014 0v4M11 12v4"
+                  /></svg
+              ></a>
+            </div>
+          </div>
+          <div>
+            <h4>Product</h4>
+            <ul>
+              <li><a href="index.html#features">Features</a></li>
+              <li><a href="register.html">Sign Up</a></li>
+              <li><a href="login.html">Log In</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>Pages</h4>
+            <ul>
+              <li><a href="dashboard.html">Dashboard</a></li>
+              <li><a href="create-blog.html">Write a Post</a></li>
+              <li><a href="index.html">Home</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>Info</h4>
+            <ul>
+              <li><a href="#">About</a></li>
+              <li><a href="#">Contact</a></li>
+              <li><a href="#">Help</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span
+            >© 2026 Inkline. Built for the Frontend Development track — Codomax
+            Internship.</span
+          >
+        </div>
+      </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    <script src="js/script.js"></script>
+    <script>
+      function renderHome() {
+        const grid = document.getElementById("postGrid");
+        const posts = getPosts();
+        if (posts.length === 0) {
+          grid.innerHTML = `<div class="empty-state">No posts yet. Be the first to write one!</div>`;
+          return;
+        }
+        grid.innerHTML = posts
+          .map(
+            (p) => `
+      <article class="post-card reveal">
+        <div class="thumb"></div>
+        <span class="meta">${p.tag}</span>
+        <h3>${p.title}</h3>
+        <p>${excerpt(p.content)}</p>
+        <div class="footline">
+          <span>${p.authorName}</span>
+          <span>${formatDate(p.createdAt)}</span>
+        </div>
+      </article>`,
+          )
+          .join("");
+        if (window.lucide) lucide.createIcons();
+        initScrollReveal();
+      }
+      document.addEventListener("DOMContentLoaded", renderHome);
+    </script>
+  </body>
+</html>

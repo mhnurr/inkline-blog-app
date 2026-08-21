@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Dashboard — Inkline</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="container">
+    <a href="index.html" class="brand">Ink<span>line</span></a>
+    <div class="nav-links" data-auth-area></div>
+    <button class="nav-toggle" aria-label="Open menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<main class="container page-enter">
+
+  <div class="dash-hero">
+    <div class="dash-hero-text">
+      <p class="eyebrow">Dashboard</p>
+      <h1 id="welcomeText">Hello!</h1>
+      <p class="sub">Manage everything you've written in one place.</p>
+    </div>
+    <a href="create-blog.html" class="btn btn-primary">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+      Write New Post
+    </a>
+  </div>
+
+  <div class="dash-stats">
+    <div class="stat-card reveal">
+      <div class="s-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg></div>
+      <div>
+        <div class="num" id="statTotal">0</div>
+        <div class="label">Total Posts</div>
+      </div>
+    </div>
+    <div class="stat-card reveal">
+      <div class="s-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div>
+      <div>
+        <div class="num" id="statLatest" style="font-size:1.1rem;">—</div>
+        <div class="label">Most Recent Post</div>
+      </div>
+    </div>
+    <div class="stat-card reveal">
+      <div class="s-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z"/></svg></div>
+      <div>
+        <div class="num" id="statTopTag" style="font-size:1.1rem;">—</div>
+        <div class="label">Top Category</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-head">
+    <div>
+      <p class="eyebrow">Yours</p>
+      <h2 style="margin:0;">My Posts</h2>
+    </div>
+  </div>
+
+  <div class="filter-row" id="filterRow"></div>
+
+  <div class="post-grid" id="myPosts"></div>
+</main>
+
+<footer>© 2026 Inkline. Built for the Frontend Development track.</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+<script src="js/script.js"></script>
+<script>
+  const session = requireAuth();
+  let activeFilter = "All";
+
+  function renderDashboard() {
+    if (!session) return;
+    document.getElementById("welcomeText").textContent = `Hello, ${session.name.split(" ")[0]}!`;
+
+    const posts = getPostsByUser(session.id);
+    animateCount(document.getElementById("statTotal"), posts.length);
+    document.getElementById("statLatest").textContent = posts.length ? formatDate(posts[0].createdAt) : "—";
+
+    const tagCounts = {};
+    posts.forEach((p) => (tagCounts[p.tag] = (tagCounts[p.tag] || 0) + 1));
+    const topTag = Object.keys(tagCounts).sort((a, b) => tagCounts[b] - tagCounts[a])[0];
+    document.getElementById("statTopTag").textContent = topTag || "—";
+
+    // category filter chips
+    const tags = ["All", ...new Set(posts.map((p) => p.tag))];
+    const filterRow = document.getElementById("filterRow");
+    filterRow.innerHTML = tags
+      .map((t) => `<button class="chip ${t === activeFilter ? "active" : ""}" data-tag="${t}">${t}</button>`)
+      .join("");
+    filterRow.querySelectorAll(".chip").forEach((chip) =>
+      chip.addEventListener("click", () => {
+        activeFilter = chip.dataset.tag;
+        renderDashboard();
+      })
+    );
+
+    const filtered = activeFilter === "All" ? posts : posts.filter((p) => p.tag === activeFilter);
+
+    const grid = document.getElementById("myPosts");
+    if (filtered.length === 0) {
+      grid.innerHTML = `<div class="empty-state">You haven't written anything in this category yet. <br /><a href="create-blog.html" style="color:var(--accent); font-weight:600;">Write your first post →</a></div>`;
+      return;
+    }
+    grid.innerHTML = filtered
+      .map(
+        (p) => `
+      <article class="post-card reveal">
+        <div class="thumb"></div>
+        <span class="meta">${p.tag}</span>
+        <h3>${p.title}</h3>
+        <p>${excerpt(p.content)}</p>
+        <div class="footline">
+          <span>${formatDate(p.createdAt)}</span>
+          <span class="card-actions">
+            <button data-delete="${p.id}" data-title="${p.title.replace(/"/g, "&quot;")}">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M8 6V4a2 2 0 012-2h4a2 2 0 012 2v2m3 0l-1 14a2 2 0 01-2 2H7a2 2 0 01-2-2L4 6"/></svg>
+              Delete
+            </button>
+          </span>
+        </div>
+      </article>`
+      )
+      .join("");
+
+    grid.querySelectorAll("[data-delete]").forEach((btn) =>
+      btn.addEventListener("click", () => {
+        confirmModal({
+          title: "Delete this post?",
+          message: `"${btn.dataset.title}" will be permanently deleted and can't be recovered.`,
+          confirmLabel: "Yes, Delete",
+          onConfirm: () => {
+            deletePost(btn.getAttribute("data-delete"));
+            showToast("Post deleted.");
+            renderDashboard();
+          },
+        });
+      })
+    );
+
+    if (window.lucide) lucide.createIcons();
+    initScrollReveal();
+  }
+
+  document.addEventListener("DOMContentLoaded", renderDashboard);
+</script>
+</body>
+</html>
